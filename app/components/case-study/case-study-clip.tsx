@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ScrollReveal } from "../stagger-reveal";
+import { useOnScreenPlayback } from "./use-on-screen-playback";
 
 /** A screen recording under /public/projects, with a still for before it plays. */
 export interface CaseStudyClipVideo {
@@ -26,39 +27,7 @@ export interface CaseStudyClipProps {
  * hands the reader the controls instead.
  */
 export function CaseStudyClip({ title, video, children }: CaseStudyClipProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const node = videoRef.current;
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (!node) {
-      return;
-    }
-
-    if (query.matches) {
-      // Deferred like the index's first read, so the render is not synchronous
-      // with the effect.
-      const initial = window.setTimeout(() => setReduceMotion(true), 0);
-      return () => window.clearTimeout(initial);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          // Autoplay can still be refused (low power mode); the still stays.
-          node.play().catch(() => {});
-        } else {
-          node.pause();
-        }
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const { reduceMotion, videoRef } = useOnScreenPlayback();
 
   return (
     <ScrollReveal className="case-study-feature case-study-clip">

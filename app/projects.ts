@@ -1,3 +1,9 @@
+// Bands of the CEKAP prototype's 1920px-tall screens the tile's camera fills
+// the banner with: the home screen's Next card, and the two bottom sheets.
+const CEKAP_NEXT_CARD = { top: 428 / 1920, bottom: 1368 / 1920 };
+const CEKAP_READINESS_SHEET = { top: 735 / 1920, bottom: 1 };
+const CEKAP_EXPLAINER_SHEET = { top: 1198 / 1920, bottom: 1 };
+
 /**
  * The selected work, in the order the landing page shows it. Case studies read
  * it too, so "Next project" always follows the landing page's order.
@@ -11,20 +17,32 @@ export const work = [
       "Smart Flight Companion. A calm, checkpoint-based support layer for stressed travellers at KLIA",
     cover: "/projects/Cekap/Cover.png",
     info: "Concept" as const,
-    // Spaces in the filenames are percent-encoded so the URLs survive hosts
-    // that do not normalise them.
-    mockups: [
-      
-      "/mobile-mockups/Rest%20Window%20-%20Move%20now%201.png",
-      "/mobile-mockups/Rest%20Window%20-%20Narrowing%201.png",
-      "/mobile-mockups/Rest%20Window%20-%20Comfortable%201.png",
-      "/mobile-mockups/Rest%20Window%20-%20Narrowing%202.png",
-      "/mobile-mockups/Rest%20Window%20-%20Move%20now%202.png",
-      
-    ],
+    // The bag drop prototype, recorded from its Figma Make file (10s). Spaces
+    // are percent-encoded so the URLs survive hosts that do not normalise them.
+    video: {
+      src: "/projects/Cekap/Bag%20Drop%20Prototype.mp4",
+      poster: "/projects/Cekap/Bag%20Drop%20Prototype.jpg",
+      // The opening frame is a loading skeleton; 1.35s is the home screen.
+      stillAt: 1.35,
+      // Timed from the Make file's build. Home fades in at 0.80s, the
+      // readiness sheet rises at 1.91s and gives way at 3.38s, the explainer
+      // sheet rises at 4.33s and gives way at 5.80s.
+      shots: [
+        { at: 0.8032, frame: null },
+        // Push in on "Next: Drop your bags" as home lands, and hold it.
+        { at: 1.2, frame: CEKAP_NEXT_CARD },
+        { at: 1.9064, frame: CEKAP_NEXT_CARD },
+        // Follow the readiness sheet up rather than pulling back in between.
+        { at: 2.2564, frame: CEKAP_READINESS_SHEET },
+        { at: 3.0274, frame: CEKAP_READINESS_SHEET },
+        { at: 3.3774, frame: null },
+        { at: 4.3306, frame: null },
+        { at: 4.6806, frame: CEKAP_EXPLAINER_SHEET },
+        { at: 5.4516, frame: CEKAP_EXPLAINER_SHEET },
+        { at: 5.8016, frame: null },
+      ],
+    },
     inProgress: true,
-    // The fanned mockups are laid out for a wide banner.
-    aspect: 8 / 5,
   },
   {
     href: "/vstecs-billing",
@@ -32,9 +50,9 @@ export const work = [
     title: "CSP Reseller Billing at VSTECS",
     description:
       "Monthly cloud subscription billing for VSTECS and its reseller network, designed and built front end in ASP.NET MVC",
-    cover: "/projects/Vstecs/Shared%20Partial%20View.png",
+    // The Account Statement page on the brand gradient.
+    cover: "/projects/Vstecs/Cover.webp",
     info: "Professional" as const,
-    aspect: 4096 / 2023,
   },
     {
     href: "https://goshi-nu.vercel.app/",
@@ -46,7 +64,6 @@ export const work = [
     cover: "/projects/Goshi/Cover.png",
     info: "Concept" as const,
     inProgress: true,
-    aspect: 2640 / 1156,
   },
     {
     href: "/five-company-mode",
@@ -57,7 +74,6 @@ export const work = [
     // Three stacked phones (map, purchase summary, quota) on the gradient.
     cover: "/projects/Five-App/Cover-wide.webp",
     info: "Professional" as const,
-    aspect: 2000 / 988,
   },
   {
     href: "/gain-secure",
@@ -67,7 +83,6 @@ export const work = [
       "A mark for an AI-driven company, built on the “://” every web address shares, with its colour and type system",
     cover: "/projects/Gain-Secure/Cover.png",
     info: "Professional" as const,
-    aspect: 1440 / 758,
   },
   {
     href: "/five-fleet-portal",
@@ -77,7 +92,6 @@ export const work = [
       "A web portal for fleet operators in Malaysia’s subsidised diesel scheme. Vehicles, drivers and subsidy points in one place",
     cover: "/projects/Five-Portal/Update%20Vehicle.png",
     info: "Professional" as const,
-    aspect: 4096 / 2023,
   },
 ];
 

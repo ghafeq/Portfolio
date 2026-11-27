@@ -1,11 +1,9 @@
 import { ArrowRight, ClockFading, FolderGit2, Layers, PackageCheck, Sparkle } from "lucide-react";
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { work } from "./projects";
 import {
   Card,
   CardDeck,
-  DeviceMockups,
   HomeCorner,
   PullCord,
   Link,
@@ -13,6 +11,7 @@ import {
   Tabs,
   Tag,
   Tile,
+  TileVideo,
 } from "./components";
 
 const introduction = [
@@ -63,27 +62,6 @@ const categories = [
   { value: "Concept", label: "Concept" },
   { value: "Professional", label: "Professional" },
 ];
-
-// A tile's caption, as a share of its width. Only used to balance the columns.
-const CAPTION_HEIGHT = 0.3;
-
-/**
- * Deals work into two columns, each to whichever is shorter, keeping each item's
- * place in the list so one column can read in that order on a phone.
- */
-function toColumns(items: typeof work) {
-  const columns: { item: (typeof work)[number]; order: number }[][] = [[], []];
-  const heights = [0, 0];
-
-  items.forEach((item, order) => {
-    const column = heights[1] < heights[0] ? 1 : 0;
-
-    columns[column].push({ item, order });
-    heights[column] += 1 / item.aspect + CAPTION_HEIGHT;
-  });
-
-  return columns;
-}
 
 const principles = [
   [PackageCheck, "Design to production", "Design isn't done until it ships the way it was intended."],
@@ -144,50 +122,41 @@ export default function HomePage() {
           label,
           content: (
             <div className="work-index-grid">
-              {toColumns(work.filter(({ info }) => value === "all" || info === value)).map(
-                (column, index) => (
-                  <div className="work-index-column" key={index}>
-                    {column.map(({ item, order }) => (
-                      <div
-                        className="work-index-item"
-                        key={item.href}
-                        style={{ "--work-aspect": item.aspect, order } as CSSProperties}
-                      >
-                        <Tile
-                          banner={
-                            item.mockups ? (
-                              <DeviceMockups images={item.mockups} />
-                            ) : item.cover ? (
-                              <Image
-                                alt=""
-                                fill
-                                sizes="(max-width: 640px) 100vw, 560px"
-                                src={item.cover}
-                              />
-                            ) : undefined
-                          }
-                          description={item.description}
-                          href={item.href}
-                          info={item.info}
-                          meta={`${item.info === "Professional" ? "Shipped" : item.info} ${item.year}`}
-                          tag={
-                            item.inProgress ? (
-                              <Tag
-                                icon={<ClockFading height={15} width={15} />}
-                                size="medium"
-                                tone="warning"
-                              >
-                                On Going
-                              </Tag>
-                            ) : undefined
-                          }
-                          title={item.title}
+              {work
+                .filter(({ info }) => value === "all" || info === value)
+                .map((item) => (
+                  <Tile
+                    banner={
+                      item.video ? (
+                        <TileVideo {...item.video} />
+                      ) : item.cover ? (
+                        <Image
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, 560px"
+                          src={item.cover}
                         />
-                      </div>
-                    ))}
-                  </div>
-                ),
-              )}
+                      ) : undefined
+                    }
+                    description={item.description}
+                    href={item.href}
+                    info={item.info}
+                    key={item.href}
+                    meta={`${item.info === "Professional" ? "Shipped" : item.info} ${item.year}`}
+                    tag={
+                      item.inProgress ? (
+                        <Tag
+                          icon={<ClockFading height={15} width={15} />}
+                          size="medium"
+                          tone="warning"
+                        >
+                          On Going
+                        </Tag>
+                      ) : undefined
+                    }
+                    title={item.title}
+                  />
+                ))}
             </div>
           ),
         }))}

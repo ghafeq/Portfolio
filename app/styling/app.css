@@ -758,29 +758,17 @@
   padding-top: var(--spacing-3);
 }
 
-/* One list on a phone, in the items' own order; the columns step aside for it. */
+/* One list on a phone; two columns from 640px. Every banner is the same height,
+   so the rows line up and read left to right in the list's order. */
 .work-index-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--spacing-6);
-}
-
-.work-index-column {
-  display: contents;
 }
 
 @media (min-width: 640px) {
   .work-index-grid {
-    align-items: flex-start;
-    flex-direction: row;
-  }
-
-  .work-index-column {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: var(--spacing-6);
-    min-width: 0;
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -793,9 +781,10 @@
   font-size: var(--fs-4);
 }
 
-/* Covers keep their own proportions, so the columns fall unevenly. */
+/* One shape for every banner. Covers of another shape fill it and lose a
+   sliver at the edges. */
 .work-index .tile-banner {
-  aspect-ratio: var(--work-aspect);
+  aspect-ratio: 16 / 9;
 }
 
 /* ─── Client logos ─────────────────────────────────────────────────────── */
@@ -839,11 +828,14 @@
 
 /* Capped by height and width both, so a wide wordmark and a tall mark carry
    about the same weight. Qualified by element: next/image sets its own width
-   and height. */
+   and height. Every logo is cut to one dark ink, so no brand's colour outshouts
+   the rest; each file's own transparency keeps its detail. */
 img.client-logos-image {
+  filter: brightness(0);
   height: auto;
   max-height: 2.25rem;
   max-width: 85%;
+  opacity: 0.8;
   width: auto;
 }
 
@@ -878,8 +870,7 @@ img.client-logos-image.is-tall {
   }
 }
 
-/* The logos are drawn for a light page; on the dark one they turn to white
-   silhouettes rather than lose their navy and black ink to the background. */
+/* On the dark page the same silhouettes turn white. */
 :root[data-theme="dark"] img.client-logos-image {
   filter: brightness(0) invert(1);
   opacity: 0.88;
@@ -1022,6 +1013,56 @@ img.client-logos-image.is-tall {
     rotate(var(--rotation))
     scale(calc(var(--scale) * 1.08));
   z-index: 10;
+}
+
+/* ─── Tile video ───────────────────────────────────────────────────────── */
+
+/* One upright phone playing a recording, placed like the middle screen of the
+   fan above and clipped by the banner's lower edge the same way. Sized in
+   container units so the bezel and corners keep their proportions at every
+   tile width. */
+.tile-video {
+  container-type: inline-size;
+  display: block;
+  height: 100%;
+  /* Clip rather than hidden: nothing can scroll the phone inside its tile. */
+  overflow: clip;
+  position: relative;
+  width: 100%;
+}
+
+.tile-video-phone {
+  background: #0b0b0c;
+  border-radius: 5.4cqw;
+  box-shadow:
+    0 0 0 0.35cqw #c7c8cc,
+    0 2cqw 5cqw rgb(0 0 0 / 0.18);
+  display: block;
+  left: 50%;
+  padding: 1cqw;
+  position: absolute;
+  top: 7%;
+  /* TileVideo sets transform every frame to push in on a bottom sheet, from
+     the phone's top edge. Only the hover's scale eases, or the push-in would
+     trail the video. */
+  transform-origin: 50% 0;
+  transition: scale var(--motion-duration-slow) var(--motion-ease-emphasized);
+  translate: -50% 0;
+  width: 31cqw;
+}
+
+/* Beats .tile-banner-art :is(img, video, ...), which would stretch it to the
+   banner's height. */
+.tile-video .tile-video-phone video {
+  aspect-ratio: 720 / 1602;
+  background: var(--white);
+  border-radius: 4.4cqw;
+  height: auto;
+}
+
+/* The fan lifts a hovered screen; the lone phone lifts with its tile. */
+.tile-link:hover .tile-video-phone {
+  scale: 1.04;
 }
 
 /* ─── Presentation cover ───────────────────────────────────────────────── */
@@ -1766,6 +1807,11 @@ img.client-logos-image.is-tall {
 .case-study-cover .image-lightbox-trigger,
 .case-study-cover .image-lightbox-trigger img {
   height: 100%;
+}
+
+/* The home tile's fanned phones as a hero, at the 8:5 they are laid out for. */
+.case-study-fan {
+  aspect-ratio: 8 / 5;
 }
 
 /* Long-form sections. Bigger than the gaps inside a section, so the reader can
@@ -4565,8 +4611,10 @@ html:has(.image-lightbox[open]) {
   text-decoration: none;
 }
 
-/* display: block wins over .tooltip-wrap's inline-block, which comes earlier. */
+/* display: block wins over .tooltip-wrap's inline-block, which comes earlier.
+   The landing page banners' shape, so the tile reads as the same one. */
 .case-study-next-image {
+  aspect-ratio: 16 / 9;
   background: var(--app-layer-background);
   display: block;
   overflow: hidden;

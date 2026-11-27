@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  CEKAP_SCREENS,
   CaseStudyFeature,
   CaseStudyHero,
   CaseStudyIndex,
@@ -7,6 +8,7 @@ import {
   CaseStudyMeta,
   CaseStudySection,
   CaseStudyStat,
+  DeviceMockups,
   ImageLightbox,
   ScrollReveal,
   projectAsset,
@@ -126,14 +128,11 @@ export default function CekapPage() {
           title="CEKAP"
         />
 
-        <ScrollReveal className="case-study-figure case-study-cover mt-6">
-          <ImageLightbox
-            alt="CEKAP flight companion screens"
-            height={2304}
-            preload
-            sizes="(max-width: 660px) 100vw, 600px"
-            src={projectAsset("Cekap", "Cover.png")}
-            width={4096}
+        <ScrollReveal className="case-study-figure case-study-fan mt-6">
+          <DeviceMockups
+            eager
+            images={CEKAP_SCREENS}
+            sizes="(max-width: 720px) 30vw, 240px"
           />
         </ScrollReveal>
 

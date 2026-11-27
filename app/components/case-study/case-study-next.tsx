@@ -21,10 +21,7 @@ export function CaseStudyNext({ current }: CaseStudyNextProps) {
       <NextLink className="case-study-feature case-study-next-link tile-link" href={project.href}>
         {/* The landing page tile's hover: the card lifts and a centred
             prompt fades in over the cover. */}
-        <div
-          className="case-study-next-image tooltip-wrap tooltip-center"
-          style={{ aspectRatio: project.aspect }}
-        >
+        <div className="case-study-next-image tooltip-wrap tooltip-center">
           <Image alt="" fill sizes="(max-width: 880px) 100vw, 880px" src={project.cover} />
           <span className="tooltip" role="tooltip">
             Click to read the study
