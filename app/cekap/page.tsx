@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   CEKAP_SCREENS,
+  CaseStudyClip,
   CaseStudyFeature,
   CaseStudyHero,
   CaseStudyIndex,
@@ -24,7 +25,7 @@ const meta: [string, string][] = [
   ["Role", "Research, UX, design system, front end"],
   ["Timeline", "May 2026 - Present"],
   ["Team", "Self-Initiated Project"],
-  ["Status", "v1 built, not yet tested with travellers"],
+  ["Status", "CEKAP v.1 built, not yet tested with travellers"],
   ["Design", "Figma"],
   ["Build", "Expo React Native, Claude Code"],
 ];
@@ -36,8 +37,8 @@ const CALL_SCREEN = { width: 4096, height: 2304 };
 
 const calls = [
   {
-    title: "Manual checkpoints over sensing",
-    body: "GPS is unreliable around large terminal buildings, and continuous location creates a trail I would have to secure and explain. Manual confirmation survives a dead network and hands back a small win at each step. The flaw is obvious, a stressed person forgets to tap, so confirmation sits on the lock screen with fallback to the last confirmed point.",
+    title: "Manual check-ins instead of location tracking",
+    body: "GPS is unreliable around large terminal buildings, and continuous location creates a trail I would have to secure and explain. Manual check-ins work offline and need no location trail. A stressed traveller may forget to tap, so the button sits on the lock screen and the app falls back to the last confirmed step.",
     image: {
       ...CALL_SCREEN,
       src: call("Manual Checkpoints.png"),
@@ -45,8 +46,8 @@ const calls = [
     },
   },
   {
-    title: "Offline is a connection state, not a truth state",
-    body: "Losing signal does not make saved information wrong. It means the app cannot see what changed. Five states carry that distinction: confirmed, live, likely, last known, unconfirmed. Advice turns conservative as data ages, and on reconnect a change is announced rather than quietly swapped.",
+    title: "Going offline marks data as unconfirmed",
+    body: "Saved data stays usable offline, but the app can no longer see changes. Each item is marked confirmed, live, likely, last known or unconfirmed, and advice gets more cautious as data ages. On reconnecting, any flight or gate change is announced.",
     image: {
       ...CALL_SCREEN,
       src: call("Offline State.png"),
@@ -54,8 +55,8 @@ const calls = [
     },
   },
   {
-    title: "A Rest Window after every completed checkpoint",
-    body: "Clearing a checkpoint is the moment a tired traveller most wants to sit down and least knows whether they can. So every completed step returns a Rest Window: how long you can safely pause before the next deadline bites, calculated from your own pace rather than an average walker. It answers the question my own missed flight failed on, without the traveller having to ask.",
+    title: "A Rest Window after each checkpoint",
+    body: "After each step, the app shows how many minutes the traveller can sit before moving on, based on their own walking pace. It is the calculation we got wrong at KLIA2.",
     image: {
       ...CALL_SCREEN,
       src: call("Rest Window.png"),
@@ -63,6 +64,20 @@ const calls = [
     },
   },
 ];
+
+// The build section is written but held back. Set to true to show it.
+const SHOW_BUILD = false;
+
+const build = (file: string) => projectAsset("Cekap/Build", file);
+
+const expoBuild = {
+  src: build("Expo Build.mp4"),
+  poster: build("Expo Build.jpg"),
+  label:
+    "A screen recording of CEKAP on an iPhone. The traveller picks Scan or Upload, scans a boarding pass, waits while the app reads it, and lands on the journey screen for Kuala Lumpur to Sibu with the first step, drop your bags, and a checklist of things to keep ready.",
+  width: 588,
+  height: 1278,
+};
 
 const metrics = [
   {
@@ -73,24 +88,24 @@ const metrics = [
   {
     value: "4",
     title: "Signals I would track",
-    body: "Correct rest-or-move calls, whether saved data reads as current, skipped confirmations, plus SUS and AttrakDiff because calm is part of the claim.",
+    body: "How often people correctly decide to rest or move, whether they mistake saved data for live data, and how many check-ins they skip. SUS and AttrakDiff scores, since the app is meant to feel calm.",
   },
   {
     value: "3",
     title: "Predictions logged before session one",
-    body: "I made it too calm and someone misses the urgency. Saved information reads as current. Someone opens the airline app first.",
+    body: "The design is too calm and someone misses an urgent step. Someone reads saved information as current. Someone opens the airline app first.",
   },
   {
     value: "0",
     title: "Travellers tested so far",
-    body: "Recruitment fell through twice. There are no results here and I am not going to imply otherwise.",
+    body: "Recruitment fell through twice, so this page reports no test results.",
     // The number the other three are waiting on.
     emphasis: true,
   },
 ];
 
-/** An illustration sized from its own pixels, so nothing is cropped. Runs edge
-    to edge; click to open it full screen. */
+/** An illustration sized from its own pixels, so nothing is cropped. Sits in
+    the text column; click to open it full screen. */
 function Figure({
   alt,
   height,
@@ -103,13 +118,13 @@ function Figure({
   width: number;
 }) {
   return (
-    <ScrollReveal className="case-study-media">
+    <ScrollReveal className="case-study-media case-study-media-column">
       <figure className="case-study-media-figure">
         <div className="case-study-media-frame">
           <ImageLightbox
             alt={alt}
             height={height}
-            sizes="100vw"
+            sizes="(max-width: 880px) 100vw, 880px"
             src={src}
             width={width}
           />
@@ -139,13 +154,13 @@ export default function CekapPage() {
         <CaseStudyMeta items={meta} />
 
         <CaseStudySection
-          copy="March 2025. Weeks after surgery for a herniated disc, I flew from KLIA2 with my sister. We dropped bags upstairs, went down to sit because sitting was the whole point of my recovery, then misjudged the walk back. We hit security ten minutes past the line. The flight left without us."
-          title="Where it starts. The closed gate was not the hard part."
+          copy="March 2025. Weeks after surgery for a herniated disc, I flew from KLIA2 with my sister. We dropped bags upstairs, went down a floor so I could sit, as my recovery required, then misjudged how long the walk back would take. We reached security ten minutes after it closed for our flight. The flight left without us."
+          title="March 2025: a missed flight at KLIA2"
         />
 
         <CaseStudySection
-          copy="Airport journeys are planned around an average person: average pace, attention, confidence and ability to stand and walk. Real capacity moves. It can be permanent, like a mobility or sensory condition. Temporary, like recovering from surgery. Or situational, like rushing through an unfamiliar terminal with bags on both arms. The design has to serve reduced capacity without asking anyone to diagnose themselves first."
-          title="There is no “average” traveller"
+          copy="Airport timings assume a traveller who walks, stands, reads signs and pays attention at an average rate. Many people fall below that some of the time. The limit can be permanent, such as a mobility or sensory condition; temporary, such as recovery from surgery; or situational, such as carrying bags through a terminal you have never used. CEKAP has to work for all of these without asking the traveller to say which one applies."
+          title="Airports plan for an average traveller"
         >
           <Figure
             alt="A grid of four abilities, move, hear, see and focus, across permanent, temporary and situational limits, running from few people affected to more. Move: wheelchair user, recovering from knee surgery, pushing a trolley with two cases. Hear: deaf traveller, ear infection, missing a gate announcement in a noisy hall. See: low vision, forgot glasses at home, glare on a phone screen near terminal windows. Focus: low vision, exhaustion after a red-eye flight, running late in a crowded, unfamiliar terminal. About 1.3 billion people live with significant disability, 1 in 6 worldwide (WHO, 2023)."
@@ -157,11 +172,11 @@ export default function CekapPage() {
 
         <CaseStudySection
           copy={[
-            "I mapped seven products across nine capabilities: MYairports, Malaysia Airlines, AirAsia MOVE, Batik Air and Firefly.",
-            "Information is everywhere. Flight status, check-in, maps and boarding details are covered several times over. The gap opens after the information arrives. A traveller can know the gate and the departure time and still not know whether they can sit down, whether the queue is turning risky, or which task matters first.",
-            "That moved the concept away from another airport app and towards a thin layer that interprets what already exists.",
+            "I compared seven airport and airline products, including MYairports, Malaysia Airlines, AirAsia MOVE, Batik Air and Firefly, against nine capabilities.",
+            "Flight status, check-in, maps and boarding details are covered by several apps each. What none of them do is help the traveller act on that information. Someone can know the gate and departure time and still not know whether they have time to sit, whether a queue will make them late, or which task to do first.",
+            "So CEKAP does not repeat that information. It reads what the airline already publishes and turns it into a next step.",
           ]}
-          title="What the existing ecosystem already does well"
+          title="Existing apps cover information, not decisions"
         >
           <Figure
             alt="A heatmap of seven airport and airline products across nine capabilities. Every product covers information well, and coverage falls away for cognitive load, recovery and shared awareness."
@@ -173,19 +188,17 @@ export default function CekapPage() {
 
         <CaseStudySection
           copy={[
-            "Interviews fell through twice. Rather than let one bad day stand in for research, I ran a structured desk pass and graded every source by what it could actually support. Official pages establish timing rules. News reports document specific incidents. Reviews and forums show failure patterns but never how often they happen.",
-            "Five things held up. Walking distances are long enough that Malaysia Airports added buggies and travelators. Terminal 1 and Terminal 2 are separate journeys, and booking platforms often show only Kuala Lumpur International. A single failure cascades, as in the 2023 Aerotrain breakdown that stranded 114 passengers, ten of whom reportedly missed flights. Queues resist estimation, with a 2025 autogate failure producing reported two-hour waits. And the timing rules live in separate systems: Malaysia Airlines closes counters at 60 minutes and gates at 30, AirAsia closes bag drop at 60 and gates at 20, and combining those with security, immigration and the walk is left entirely to the traveller.",
-            "What this cannot tell me is how often any of it happens, which problem causes the most stress, or whether anyone would install a companion app. That needs people, not better sourcing.",
+            "Interviews fell through twice, so I used desk research and graded each source by what it could support: official pages for timing rules, news for incidents, reviews for what goes wrong.",
+            "Five findings held: long walking distances, Terminal 1 and 2 booked as one airport, failures that cascade (the 2023 Aerotrain breakdown stranded 114 passengers), queues no one can estimate, and check-in and gate deadlines that differ by airline and are never added up for the traveller.",
+            "It cannot say how often this happens or whether anyone would install the app. That needs testing with travellers.",
           ]}
-          title="What reported experiences suggest"
+          title="Desk research in place of interviews"
         />
 
         <CaseStudySection
-          copy="Airline deadline, chosen pace, last confirmed checkpoint, and how stale the data has gone. Those four produce one prioritised next step, and every screen answers the same three questions: where am I, what now, is stopping safe. It is built for a single capability, reading a status and acting on it while moving, which is what makes the permanent case, the post-surgery case and the four-percent-battery case the same design problem."
-          title="The solution. Four inputs resolve to one next action."
-        />
-
-        <CaseStudySection title="Three calls I would defend in a review.">
+          copy="CEKAP combines the airline deadline, the traveller's pace, their last check-in and how old the data is into one next step."
+          title="Three design decisions"
+        >
           <div className="grid gap-4">
             {calls.map(({ title, body, image }) => (
               <CaseStudyFeature image={image} key={title} title={title}>
@@ -195,10 +208,42 @@ export default function CekapPage() {
           </div>
         </CaseStudySection>
 
-        <CaseStudySection title="Metrics. What I would measure, and what I have.">
+        {SHOW_BUILD && (
+          <CaseStudySection
+            copy="Claude Code built each screen from the Figma file, and two audit agents checked it for accessibility and against the design. I set the scope and approved every push to main."
+            title="Built from Figma to Expo with Claude Code"
+          >
+            <ScrollReveal className="case-study-diagram">
+              <ImageLightbox
+                alt="A swimlane flowchart with four lanes: approver, frontend engineer, a11y-tester and design-qa. The approver agrees scope, then the frontend engineer cuts a feature branch and reads the Figma design. The a11y-tester runs a WCAG pre-audit on Figma, and the approver clears any blockers. The frontend engineer sets up theme tokens and assets, builds the screen and runs tsc and expo lint, looping back to the build on failure. The a11y-tester audits the built app while design-qa compares it with Figma. A fix loop returns to static checks. The approver approves the push, then a commit and pull request go to main."
+                height={830}
+                sizes="(max-width: 720px) 100vw, 640px"
+                src={build("Design to Code Swimlane.svg")}
+                width={680}
+              />
+            </ScrollReveal>
+
+            <CaseStudyClip
+              title="The result, running on a phone."
+              video={expoBuild}
+            >
+              The Expo build on an iPhone. A traveller scans a boarding pass,
+              the app reads the flight from it, and the journey opens on the
+              first step: drop your bags at the Malaysia Airlines counter, with
+              a short list of what to keep ready.
+            </CaseStudyClip>
+          </CaseStudySection>
+        )}
+
+        <CaseStudySection title="Test plan and current evidence">
           <div className="grid gap-4 sm:grid-cols-2">
             {metrics.map(({ value, title, body, emphasis }) => (
-              <CaseStudyStat emphasis={emphasis} key={title} title={title} value={value}>
+              <CaseStudyStat
+                emphasis={emphasis}
+                key={title}
+                title={title}
+                value={value}
+              >
                 {body}
               </CaseStudyStat>
             ))}
@@ -207,11 +252,11 @@ export default function CekapPage() {
 
         <CaseStudySection
           copy={[
-            "Desk research suggests the problem exists. It cannot show how often, or how people behave under stress. Travellers already carry an airline app, a wallet pass and their own checklist, so the open question is whether Cekap earns a place beside them.",
-            "Shared Awareness, letting someone trusted follow the journey, is the feature people react to most and the one I cut. It carries the highest infrastructure cost, the highest privacy risk and my weakest evidence, so it waits until the manual journey is proven.",
-            "Next, I’ll validate the concept through five think aloud sessions, targeted re tests, and a core task comparison with an existing airline product. I’ll also test offline recovery, finalise the key flows in Figma and code, complete the POUR review, and revisit the problem definition based on what I learn.",
+            "The open question is whether travellers would use CEKAP alongside their airline app.",
+            "I cut Shared Awareness, which lets family follow the journey. It has the highest privacy risk and the least evidence, so it waits until the core journey is tested.",
+            "Next: five think-aloud sessions, a comparison with an airline app, an offline recovery test and a POUR accessibility review.",
           ]}
-          title="What is next, and what could sink it."
+          title="Next steps and open risks"
         />
       </div>
       <CaseStudyNext current="/cekap" />

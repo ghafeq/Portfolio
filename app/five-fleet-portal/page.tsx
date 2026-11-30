@@ -30,11 +30,11 @@ const meta: [string, string][] = [
 const delivered = [
   {
     title: "3 registers on 1 pattern",
-    body: "Vehicles, drivers and points, each with the same create, update and disable actions behind one toolbar. Learn one register and the other two work the same way.",
+    body: "Vehicles, drivers and points all use the same toolbar with create, update and disable actions. An admin who knows one register knows the other two.",
   },
   {
     title: "Vehicle records with compliance dates",
-    body: "Plate, sector, type, quota, road tax expiry and SKDS expiry on every vehicle. Each date shows one of 3 states, so a lapsing vehicle stands out in the list.",
+    body: "Plate, sector, type, quota, road tax expiry and SKDS expiry on every vehicle. Each date shows one of 3 states, so a vehicle close to expiry is easy to spot in the list.",
   },
   {
     title: "Driver records that survive offboarding",
@@ -45,7 +45,7 @@ const delivered = [
 const struggles = [
   {
     title: "Internal: one pooled balance, no control",
-    body: "The subsidy lands as a single corporate balance, so one truck could spend what the whole fleet was given. I put a quota on each vehicle record, editable by the fleet admin. Spending is capped per vehicle, not per fleet.",
+    body: "The subsidy arrives as a single corporate balance, so one truck could use up the allocation for the whole fleet. I added a quota field to each vehicle record, which the fleet admin can edit, so each vehicle has its own cap.",
     image: {
       ...SCREEN,
       src: asset("Update Vehicle.png"),
@@ -54,7 +54,7 @@ const struggles = [
   },
   {
     title: "External: points expire without warning",
-    body: "Unspent subsidy is lost at expiry, and the old view showed only a total. The expiry date now sits on the balance card and links to a dated breakdown next to transfers out, so admins can see what lapses and when.",
+    body: "Unspent subsidy is lost when it expires, and the old view showed only a total. The balance card now shows the expiry date and links to a breakdown by date, next to transfers out, so admins can see how much will lapse and when.",
     image: {
       ...SCREEN,
       src: asset("Points Account.png"),
@@ -63,7 +63,7 @@ const struggles = [
   },
   {
     title: "External: two products, two identities",
-    body: "Drivers buy fuel in the Five mobile app, but admins assign vehicles and points in the portal. I used the driver’s mobile number as the shared key. Points transfer to that number, and the driver sees them in the app with no second account.",
+    body: "Drivers buy fuel in the Five mobile app, but admins assign vehicles and points in the portal. I used the driver’s mobile number to link the two. Points are transferred to that number, and the driver sees them in the app without creating a second account.",
     image: {
       ...SCREEN,
       src: asset("Points Account.png"),
@@ -100,14 +100,14 @@ export default function FiveFleetPortalPage() {
     <main className="case-study flex-1 bg-(--app-layer-background) text-(--text-primary)">
       <div className="wrapper px-6 pt-16 pb-16 sm:px-10">
         <CaseStudyHero
-          lede="A web portal for fleet operators in Malaysia’s subsidised diesel scheme. Register vehicles under the programme, keep them compliant, hold subsidy points, and assign vehicles to the drivers who buy the fuel."
+          lede="A web portal for fleet operators in Malaysia’s subsidised diesel scheme (SKDS and SKPS). Operators register vehicles, track their compliance dates, hold subsidy points and assign vehicles to the drivers who buy the fuel."
           logo={{ src: projectAsset("Five", "Logo.png"), alt: "FIVE", width: 803, height: 438 }}
           title="SKDS & SKPS at Five Petroleum"
         />
 
         <CaseStudyMeta items={meta} />
 
-        <CaseStudySection copy="A web portal for fleet operators in Malaysia’s subsidised diesel scheme (SKDS and SKPS). I designed it in Figma and built the front end in ASP.NET on Azure. Live since 2025." title="What I delivered">
+        <CaseStudySection copy="I designed the portal in Figma and built the front end in ASP.NET on Azure. It has been live since 2025." title="What I delivered">
           <div className="grid gap-6">
             {delivered.map(({ title, body }) => (
               <CaseStudyCard key={title} title={title}>
@@ -117,7 +117,7 @@ export default function FiveFleetPortalPage() {
           </div>
         </CaseStudySection>
 
-        <CaseStudySection copy="The subsidy arrives as one corporate points balance, is spent at the pump by individual drivers in individual vehicles, and expires while it sits unused." title="Struggles and solutions">
+        <CaseStudySection copy="The subsidy arrives as one corporate points balance. Individual drivers spend it at the pump in individual vehicles, and whatever is not spent expires." title="Problems and decisions">
           <div className="grid gap-4">
             {struggles.map(({ title, body, image }) => (
               <CaseStudyFeature image={image} key={title} title={title}>

@@ -2101,6 +2101,12 @@ img.client-logos-image.is-tall {
   margin: 0;
 }
 
+/* Held to the text column instead of running edge to edge. */
+.case-study-media.case-study-media-column {
+  margin-inline: 0;
+  width: 100%;
+}
+
 /* A hairline rather than the elevation the frame carried on grey: on white the
    shadow alone leaves an illustration with no edge at all. */
 .case-study-media-frame {
@@ -2114,6 +2120,23 @@ img.client-logos-image.is-tall {
 /* Sized from the file's own pixels, so a wide illustration keeps its ratio
    instead of being cropped to a frame. */
 .case-study-media-frame img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+/* A tall diagram stays inside the column: edge to edge it would run several
+   screens high. It keeps a white page in dark mode, since its ink is dark. */
+.case-study-diagram {
+  background: var(--white);
+  border: var(--border-width-1) solid var(--layer-1-border);
+  border-radius: var(--radius-normal);
+  margin: var(--spacing-6) auto;
+  max-width: 640px;
+  overflow: hidden;
+}
+
+.case-study-diagram img {
   display: block;
   height: auto;
   width: 100%;

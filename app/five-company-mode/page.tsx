@@ -32,7 +32,7 @@ const meta: [string, string][] = [
 const delivered = [
   {
     title: "7-step purchase flow",
-    body: "Select vehicle, verify, check quota, enter details, choose payment, authorise, receive invoice. Each step is one screen with one decision on it.",
+    body: "Select vehicle, verify, check quota, enter details, choose payment, authorise, receive invoice. Each step is a single screen that asks for one decision.",
   },
   {
     title: "2 payment paths",
@@ -43,7 +43,7 @@ const delivered = [
 const struggles = [
   {
     title: "External: the driver doesn’t own the vehicle",
-    body: "Drivers swap trucks, so a personal login can’t prove which vehicle is being fuelled. Verification is tied to the vehicle instead: pick a registered plate, enter its PIN. One PIN per vehicle works for any driver on any shift.",
+    body: "Drivers swap trucks, so a personal login can’t prove which vehicle is being fuelled. Verification belongs to the vehicle instead: the driver picks a registered plate and enters its PIN. Any driver on any shift can use that PIN.",
     image: {
       ...SCREEN,
       src: asset("Vehicle Verification.png"),
@@ -60,8 +60,8 @@ const struggles = [
     },
   },
   {
-    title: "Internal: drivers without a wallet balance",
-    body: "Not every driver has a funded Five Wallet. With Pay at Counter, the cashier enters their name and station PIN on the driver’s phone, so the station signs off and the record carries both names.",
+    title: "External: drivers without a wallet balance",
+    body: "Not every driver has money in a Five Wallet. With Pay at Counter, the cashier enters their name and station PIN on the driver’s phone. The station approves the sale, and the record shows both the driver and the cashier.",
     image: {
       ...SCREEN,
       src: asset("Payment Options.png"),
@@ -79,7 +79,7 @@ const results = [
   {
     value: "0",
     title: "Numbers typed before quota is shown",
-    body: "Quota loads first, so a driver can’t enter an amount the company can’t cover without seeing it.",
+    body: "The quota appears above the amount field, so the driver sees the limit before entering a number.",
   },
   {
     value: "2",
@@ -122,7 +122,7 @@ export default function FiveCompanyModePage() {
 
         <CaseStudyMeta items={meta} />
 
-        <CaseStudySection copy="Company mode for the Five Petroleum app, designed in Figma: the screens a fleet driver uses to buy subsidised diesel on a company quota. Live since 2025." title="What I delivered">
+        <CaseStudySection copy="I designed Company mode in Figma: the screens a fleet driver uses to buy subsidised diesel against a company quota. It has been live since 2025." title="What I delivered">
           <div className="grid gap-6">
             {delivered.map(({ title, body }) => (
               <CaseStudyCard key={title} title={title}>
@@ -132,7 +132,7 @@ export default function FiveCompanyModePage() {
           </div>
         </CaseStudySection>
 
-        <CaseStudySection copy="A fleet driver at the pump spends company money, in a vehicle they may not own, against a limit they can’t see. Each problem below came from one of those three facts." title="Struggles and solutions">
+        <CaseStudySection copy="At the pump, a fleet driver spends company money, in a vehicle they may not own, against a limit they can’t see. Each problem below comes from one of those conditions." title="Problems and decisions">
           <div className="grid gap-4">
             {struggles.map(({ title, body, image }) => (
               <CaseStudyFeature image={image} key={title} title={title}>

@@ -51,8 +51,8 @@ const delivered = [
 
 const struggles = [
   {
-    title: "External: one screen trying to serve two audiences",
-    body: "Resellers only need their own balance, not Finance’s view of every account. I gave them an Account Statement with credit, status, aging and invoices to pay.",
+    title: "External: resellers need a different view from Finance",
+    body: "Finance works across every account. A reseller only needs their own. I designed an Account Statement that shows one reseller’s credit, credit status, aging and the invoices they can pay.",
     image: {
       src: asset("Account Statement.webp"),
       width: 2000,
@@ -62,7 +62,7 @@ const struggles = [
   },
   {
     title: "Internal: shared workstations, shared passwords",
-    body: "Staff share workstations, so passwords leaked and needed resets. Email plus an authenticator code left 0 passwords to store.",
+    body: "Staff share workstations, so passwords were seen by others and often had to be reset. Sign-in now uses email plus an authenticator code, so there are no passwords to store or reset.",
     image: {
       ...SCREEN,
       src: asset("MFA Authentication.png"),
@@ -71,7 +71,7 @@ const struggles = [
   },
   {
     title: "External: taking payment without holding card data",
-    body: "Holding card details would bring PCI DSS audits. FPX redirects take the payment, so 0 card data reaches our database.",
+    body: "Storing card details would put the app under PCI DSS audits. Payment goes through an FPX redirect to the bank, so no card data reaches our database.",
     image: {
       ...SCREEN,
       src: asset("FPX Payment Redirects.png"),
@@ -79,8 +79,8 @@ const struggles = [
     },
   },
   {
-    title: "External: two tables drifting apart",
-    body: "Invoices and Activity had the same table logic but drifted apart. One shared partial view now means 1 edit and 1 deploy for both.",
+    title: "Internal: two copies of the same table",
+    body: "Invoices and Activity each had their own copy of the same table code, and the copies drifted apart. I moved the table into one shared partial view, so a fix is made once and reaches both pages.",
     image: {
       ...SCREEN,
       src: asset("Shared Partial View.png"),
@@ -92,23 +92,23 @@ const struggles = [
 const results = [
   {
     value: "100%",
-    title: "Of aging buckets visible",
-    body: "Resellers see their balance in every aging bucket themselves. Before launch, they had to ask Finance.",
+    title: "Aging buckets visible to resellers",
+    body: "Resellers see which invoices sit in each aging bucket without asking Finance.",
   },
   {
     value: "0",
     title: "Stored passwords",
-    body: "Email and TOTP sign-in left nothing to leak on shared machines and nothing to reset.",
+    body: "Email and authenticator sign-in means nothing to leak on a shared machine and nothing to reset.",
   },
   {
     value: "0",
     title: "Card fields in the codebase",
-    body: "FPX handles the payment, which keeps the app out of PCI DSS scope.",
+    body: "FPX handles the payment, so the app stays out of PCI DSS scope.",
   },
   {
-    value: "1 → 2",
-    title: "Partial view, pages served",
-    body: "One table component renders both Invoices and Activity, halving the table code to maintain.",
+    value: "1",
+    title: "Table for 2 pages",
+    body: "Invoices and Activity render from the same partial view, so there is one table to maintain instead of two.",
   },
 ];
 
@@ -136,13 +136,13 @@ export default function VstecsBillingPage() {
         </ScrollReveal>
 
         <p className="case-study-copy mt-6">
-          Before this, Finance wrote each reseller a billing warning email with their credit limit, utilisation and aging window, from current to over 60 days, plus bank details to pay into. The email didn’t say which invoices were overdue, so resellers had to go back to Finance to settle.
+          Before this app, Finance emailed each reseller a billing warning with their credit limit, how much of it they had used, their balance by age from current to over 60 days, and bank details for payment. The email did not list which invoices were overdue, so resellers had to ask Finance before they could pay.
         </p>
 
         <CaseStudyMeta items={meta} />
 
         <CaseStudySection
-          copy="A self-service billing app for VSTECS resellers, designed in Figma and built by me in ASP.NET MVC. Live in production since 2025."
+          copy="A billing app where VSTECS resellers check and pay their own invoices. I designed it in Figma and built the front end in ASP.NET MVC. It has been in production since 2025."
           title="What I delivered"
         >
           <div className="grid gap-4 sm:grid-cols-2">
@@ -166,8 +166,8 @@ export default function VstecsBillingPage() {
         </CaseStudySection>
 
         <CaseStudySection
-          copy="Overdue credit sat in aging buckets that no reseller and no one in finance could see. A balance was only noticed when someone on the team chased it by hand. These are the problems I hit while fixing that, inside the team and outside it."
-          title="Struggles and solutions"
+          copy="The warning email gave a total for each aging bucket but not the invoices behind it, and overdue balances were followed up by hand. Below are the problems I worked through, marked External for resellers and Internal for the VSTECS team."
+          title="Problems and decisions"
         >
           <div className="grid gap-4">
             {struggles.map(({ title, body, image }) => (
